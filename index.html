@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Presentación</title><style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#25357E,#57287F 70%,#F07F12 130%);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2433}
+form{background:#fff;border-radius:18px;padding:34px 30px;width:min(380px,90vw);box-sizing:border-box;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+h1{margin:0;font-size:21px;color:#0B3C7D}p{margin:0;font-size:14px;line-height:1.45;color:#555D6B}label{font-size:13px;font-weight:600}
+input{height:48px;border:1.5px solid #C5CBD6;border-radius:10px;padding:0 14px;font-size:17px;width:100%;box-sizing:border-box}input:focus{outline:3px solid #ffd2a8;border-color:#F07F12}
+button{height:48px;border:0;border-radius:10px;background:#F07F12;color:#1d1203;font-weight:700;font-size:16px;cursor:pointer}button:disabled{opacity:.6}#e{min-height:1.3em;font-size:13.5px;color:#B42318}
+</style></head><body><form id="f"><h1>Cámara de Comercio de Cartagena</h1><p>Esta presentación es reservada. Escribe la clave que recibiste.</p>
+<label for="p">Clave</label><input id="p" type="password" autocomplete="off" required autofocus><button id="b">Abrir</button><div id="e" role="alert"></div></form>
+<script>
+const IT=600000,E=document.getElementById("e"),B=document.getElementById("b");
+const sobre=fetch("datos.bin?v=2de63698").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});sobre.catch(()=>{});
+document.getElementById("f").addEventListener("submit",async ev=>{ev.preventDefault();B.disabled=true;E.style.color="#555D6B";E.textContent="Abriendo…";let d;
+ const falla=t=>{E.style.color="#B42318";E.textContent=t;B.disabled=false};
+ try{d=new Uint8Array(await sobre)}catch(_){return falla("No se pudo descargar. Recarga la página.")}
+ let html;try{const c=document.getElementById("p").value.normalize("NFC").trim(),k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]),
+  k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:d.slice(0,16),iterations:IT,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]),
+  z=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(16,28)},k,d.slice(28));
+  html=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}catch(_){return falla(window.DecompressionStream?"Esa clave no es. Inténtalo de nuevo.":"Este navegador es muy antiguo. Ábrela en Chrome, Edge o Safari reciente.")}
+ document.open();document.write(html);document.close()});
+</script></body></html>
