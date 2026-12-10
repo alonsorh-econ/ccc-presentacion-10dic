@@ -9,7 +9,7 @@ button{height:48px;border:0;border-radius:10px;background:#F07F12;color:#1d1203;
 <label for="p">Clave</label><input id="p" type="password" autocomplete="off" required autofocus><button id="b">Abrir</button><div id="e" role="alert"></div></form>
 <script>
 const IT=600000,E=document.getElementById("e"),B=document.getElementById("b");
-const sobre=fetch("datos.bin?v=7413198c").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});sobre.catch(()=>{});
+const sobre=fetch("datos.bin?v=3b786efd").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});sobre.catch(()=>{});
 document.getElementById("f").addEventListener("submit",async ev=>{ev.preventDefault();B.disabled=true;E.style.color="#555D6B";E.textContent="Abriendo…";let d;
  const falla=t=>{E.style.color="#B42318";E.textContent=t;B.disabled=false};
  try{d=new Uint8Array(await sobre)}catch(_){return falla("No se pudo descargar. Recarga la página.")}
